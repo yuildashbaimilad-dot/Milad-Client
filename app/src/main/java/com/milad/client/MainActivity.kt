@@ -2,6 +2,7 @@
 package com.milad.client
 
 import android.os.Bundle
+import android.widget.Toast
 import androidx.activity.ComponentActivity
 import androidx.activity.compose.setContent
 import androidx.compose.foundation.background
@@ -104,7 +105,28 @@ fun MiladClientApp() {
                         "Your Minecraft Bedrock companion.",
                         color = Color.LightGray
                     )
-                }
+                Spacer(Modifier.height(24.dp))
+
+Button(
+    onClick = {
+        val intent = packageManager
+            .getLaunchIntentForPackage("com.mojang.minecraftpe")
+
+        if (intent != null) {
+            startActivity(intent)
+        } else {
+            Toast.makeText(
+                this@MainActivity,
+                "Minecraft не найден!",
+                Toast.LENGTH_SHORT
+            ).show()
+        }
+    },
+    modifier = Modifier.fillMaxWidth()
+) {
+    Text("▶ PLAY", fontSize = 22.sp)
+}
+}
 
                 "Features" -> {
                     Text(
