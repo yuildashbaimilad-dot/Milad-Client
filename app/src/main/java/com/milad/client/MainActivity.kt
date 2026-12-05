@@ -1,6 +1,6 @@
 
 package com.milad.client
-
+import androidx.compose.ui.platform.LocalContext
 import android.os.Bundle
 import android.widget.Toast
 import androidx.activity.ComponentActivity
@@ -33,6 +33,7 @@ class MainActivity : ComponentActivity() {
 
 @Composable
 fun MiladClientApp() {
+    val context = LocalContext.current
     var page by remember { mutableStateOf("Home") }
 
     val features = listOf(
@@ -109,14 +110,14 @@ fun MiladClientApp() {
 
 Button(
     onClick = {
-        val intent = packageManager
+        val intent = context.packageManager
             .getLaunchIntentForPackage("com.mojang.minecraftpe")
 
         if (intent != null) {
-            startActivity(intent)
+            context.startActivity(intent)
         } else {
             Toast.makeText(
-                this@MainActivity,
+                context
                 "Minecraft не найден!",
                 Toast.LENGTH_SHORT
             ).show()
